@@ -1,50 +1,245 @@
-# Welcome to your Expo app 👋
+SchoolBud
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A Modern Academic Tracker and Class Schedule Management Application
 
-## Get started
+---
 
-1. Install dependencies
+Short Description
 
-   ```bash
-   npm install
-   ```
+SchoolBud is a cross-platform mobile application developed using React Native (Expo) and Firebase Firestore. The application is designed to help students efficiently manage class schedules, organize academic tasks, and improve productivity through a modern, responsive, and user-friendly interface.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+Problem Statement
 
-In the output, you'll find options to open the app in a
+Students often experience difficulty managing changing schedules, classroom locations, instructor assignments, and academic responsibilities, especially in hybrid learning environments. Traditional scheduling methods can lead to missed classes, poor time management, and scheduling conflicts.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+SchoolBud addresses these challenges by providing a centralized and cloud-synchronized academic tracker accessible anytime through mobile devices.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+Target Users
 
-When you're ready, run:
+High School and College Students
 
-```bash
-npm run reset-project
-```
+Students managing multiple academic subjects and varying class schedules.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Working Students
 
-## Learn more
+Students balancing academic responsibilities alongside work schedules who require accurate time management tools.
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+System Features
 
-## Join the community
+User Authentication
 
-Join our community of developers creating universal apps.
+Secure user registration and login powered by Firebase Authentication.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Schedule Management (CRUD)
+
+Users can:
+
+Create schedules
+Read schedules
+Update schedules
+Delete schedules
+
+Interactive Calendar
+
+Integrated monthly calendar using react-native-calendars for schedule tracking and academic planning.
+
+Real-Time Synchronization
+
+Firestore onSnapshot listeners provide automatic real-time updates without requiring manual refresh.
+
+Custom Modals
+
+Modern custom modal interfaces replace default system alerts for better user interaction and validation feedback.
+
+Dark Mode Support
+
+The application supports both Light Mode and Dark Mode themes to improve accessibility, reduce eye strain, and enhance visual experience.
+
+Analytics Dashboard
+
+The system includes an Analytics Dashboard that provides:
+
+Total classes overview
+Weekly schedule summary
+Subject statistics
+Upcoming schedule monitoring
+Academic activity insights
+
+---
+
+Technologies Used
+
+React Native
+Expo
+TypeScript
+Firebase Authentication
+Firebase Firestore
+Expo Router
+react-native-calendars
+
+---
+
+Midterm vs Final Features Comparison
+
+Midterm Version
+
+Mock authentication
+Temporary local storage
+Basic schedule display
+Light mode only
+Native system alerts
+
+Final Version
+
+Firebase Authentication integration
+Firestore real-time database
+Full CRUD functionality
+Interactive calendar integration
+Custom modal system
+Dark Mode support
+Analytics Dashboard
+Modern responsive UI
+
+---
+
+Architecture / Folder Structure
+
+src/
+
+services/
+screens/
+components/
+hooks/
+models/
+
+app/
+
+Expo Router navigation structure
+
+assets/
+
+fonts
+icons
+images
+
+README.md
+
+project documentation
+
+package.json
+
+dependency manifest
+
+---
+
+Firebase/Firestore Collections Overview
+
+schedules Collection
+
+Each schedule document contains:
+
+id (String)
+userId (String)
+day (String)
+subject (String)
+time (String)
+room (String)
+prof (String)
+createdAt (Timestamp)
+
+---
+
+Security Rules Summary
+
+rules_version = '2';
+
+service cloud.firestore {
+match /databases/{database}/documents {
+
+match /schedules/{scheduleId} {
+
+allow read, delete:
+if request.auth != null &&
+request.auth.uid == resource.data.userId;
+
+allow create:
+if request.auth != null &&
+request.auth.uid ==
+request.resource.data.userId;
+
+}
+}
+}
+
+The application ensures that users can only access and manage their own schedule records.
+
+---
+
+Setup & Installation Instructions
+
+Clone Repository
+
+git clone <repository_url>
+cd schoolbud
+
+Install Dependencies
+
+npm install
+
+Run Development Server
+
+npx expo start
+
+---
+
+Build & Deployment Process
+
+Android APK Build
+
+eas build --platform android --profile preview
+
+iOS Build
+
+eas build --platform ios
+---
+
+Testing and Evaluation
+
+The application was manually tested to validate:
+
+Authentication flow
+CRUD operations
+Real-time synchronization
+Navigation
+Form validation
+Error handling
+Dark Mode switching
+Dashboard functionality
+
+The system successfully passed major functional testing requirements.
+
+---
+
+Future Improvements
+
+Future versions may include:
+
+Push notifications
+Offline support
+AI-assisted recommendations
+Schedule sharing
+Faculty-side management
+Cloud messaging
+Advanced analytics
+
+---
+
+Conclusion
+
+SchoolBud successfully provides students with a modern academic scheduling platform that improves productivity, organization, and time management. Through React Native and Firebase integration, the project demonstrates cloud-based mobile application development, real-time database synchronization, secure authentication, and responsive user-centered design.
