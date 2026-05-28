@@ -1,0 +1,6 @@
+{
+    "semi":true,
+    "singleQoute": true,
+    "tabWidth":2,
+    "trailingComma": "es5"
+}

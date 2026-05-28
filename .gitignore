@@ -1,0 +1,44 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# Dependencies
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+
+.env
+.env.local
+.env.*.local
+.env.production
+*.env
+
+# Native Signing Keys  Provisioning Profiles
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+
+# Debug & System logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+logs
+*.log
+
+# macOS / Windows system files
+.DS_Store
+.Thumbs.db
+*.pem
+
+# Typescript cache
+*.tsbuildinfo
+
+app-example/

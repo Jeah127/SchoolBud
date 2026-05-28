@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "SCHOOLBUD",
+    "slug": "SCHOOLBUD",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "schoolbud",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true, 
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFD1DC",
+        "foregroundImage": "./assets/images/final.png",
+        "backgroundImage": "./assets/images/final.png"
+      },
+      "edgeToEdgeEnabled": false, 
+      "predictiveBackGestureEnabled": false,
+      "package": "com.jeah.lacra.SCHOOLBUD",
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.WAKE_LOCK",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/final.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/final.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFD1DC",
+          "dark": {
+            "backgroundColor": "#000000"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/bell.jpg", 
+          "color": "#4F46E5"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a10981e0-aec1-4262-836c-a52f5c6ed4f5"
+      }
+    },
+    "owner": "jeah.lacra"
+  }
+}
